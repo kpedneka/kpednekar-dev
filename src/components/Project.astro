@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { findImage, findVideo, showMissing } from '../assets';
+interface Props { project: CollectionEntry<'projects'> }
+const { id, data: p } = Astro.props.project;
+const image = findImage(id);
+const video = p.video || findVideo(id);
+const hasMedia = Boolean(video || image || showMissing);
+const links = p.readMore.filter((l) => l.url || showMissing);
+---
+<article class:list={['project', { 'no-media': !hasMedia }]} style={`background:${p.color}`}>
+  {hasMedia && (
+    <div class="media">
+      {video ? (
+        <video controls playsinline preload="metadata" src={video} poster={image?.src} aria-label={p.mediaDescription} />
+      ) : image ? (
+        <Image src={image} alt={p.mediaDescription} widths={[480, 800, 1280]} sizes="(max-width: 900px) 100vw, 620px" />
+      ) : (
+        <div class="missing">assets/{id}.mp4 or assets/{id}.png</div>
+      )}
+    </div>
+  )}
+  <div class="details">
+    <h3>{p.name}</h3>
+    <div class="text">
+      <p><strong>The idea:</strong> {p.idea}</p>
+      <p><strong>{p.secondLabel}:</strong> {p.second}</p>
+    </div>
+    <div class="meta">
+      {p.inProgress && <p class="status">In progress</p>}
+      {(p.repo || p.live) && (
+        <div class="actions">
+          {p.repo && <a class="button solid" href={p.repo}>GitHub repo</a>}
+          {p.live && <a class="button" href={p.live}>Live app</a>}
+        </div>
+      )}
+      {links.length > 0 && (
+        <div>
+          <h4>Read more</h4>
+          <ul>
+            {links.map((l) => (
+              <li>{l.url ? <a href={l.url}>{l.title} ({l.source})</a> : <span>{l.title} ({l.source}), link needed</span>}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</article>

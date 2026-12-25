@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cooking",
+    "title": "Cooking",
+    "text": "My mom says I should have been born Italian. I've loved making Italian food since I was a kid, especially ragu, risotto and tiramisu.",
+    "photoDescription": "A dish I cooked"
+  },
+  {
+    "id": "cars",
+    "title": "Cars",
+    "text": "I can name the make and model of just about any car on the road in a split second. I grew up on Top Gear, then The Grand Tour, and I want a tour of my own one day. Longest drive so far: Dallas to Boston.",
+    "photoDescription": "A photo about cars"
+  },
+  {
+    "id": "manchester-united",
+    "title": "Manchester United",
+    "text": "I'm a lifelong supporter. Pray for me 🙏",
+    "photoDescription": "A photo about supporting Manchester United"
+  }
+]

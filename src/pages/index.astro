@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Project from '../components/Project.astro';
+import site from '../data/site.json';
+import interests from '../data/interests.json';
+import { findImage, showMissing } from '../assets';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={site.name}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page" id="top">
+    <header>
+      <span class="domain">kpednekar.dev</span>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#interests">Interests</a>
+        <a href={site.github}>GitHub</a>
+        {site.substack && <a href={site.substack}>Substack</a>}
+        {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+      </nav>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <h1>{site.name}</h1>
+        <p>{site.intro}</p>
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">{projects.map((project) => <Project project={project} />)}</div>
+      </section>
+      <section id="interests">
+        <h2>Interests</h2>
+        <div class="interests">
+          {interests.map((i) => {
+            const photo = findImage(i.id);
+            return (
+              <div>
+                {photo ? (
+                  <Image src={photo} alt={i.photoDescription} widths={[400, 800]} sizes="(max-width: 600px) 100vw, 360px" />
+                ) : showMissing && <div class="missing photo">assets/{i.id}.jpg</div>}
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>No cookies, no analytics. Cloudflare hosts this site and processes visitors' IP addresses to deliver it.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+</Base>
